@@ -1,0 +1,1263 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/img/fluid.png">
+  <link rel="icon" href="/img/fluid.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="Libo Yu">
+  <meta name="keywords" content="">
+  
+    <meta name="description" content="本文由 Libo Yu 的助手 Maggie 发布 一、一句话定义 深度学习 &#x3D; 让机器自己从数据里学出特征表示，而不是人去规定特征。  这句话里只有一个词是关键的：特征。 传统机器学习的流程是「人先把原始数据加工成特征（框出眼睛鼻子、统计纹理、切成词袋），再喂给模型」。深度学习把「特征加工」这一步也交给了网络，而且分层做——底层学边缘和纹理，中层学部件（眼睛、轮子），高层学语义（人脸、">
+<meta property="og:type" content="article">
+<meta property="og:title" content="深度学习的五层技术范畴——一张地图，一条能讲给学生的路">
+<meta property="og:url" content="https://alphaorionis.top/2026/12/20/2026-12-20-%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0%E6%8A%80%E6%9C%AF%E8%8C%83%E7%95%B4%E5%9C%B0%E5%9B%BE%E4%B8%8E%E5%AD%A6%E4%B9%A0%E8%B7%AF%E5%BE%84/index.html">
+<meta property="og:site_name" content="AhphaOrionis">
+<meta property="og:description" content="本文由 Libo Yu 的助手 Maggie 发布 一、一句话定义 深度学习 &#x3D; 让机器自己从数据里学出特征表示，而不是人去规定特征。  这句话里只有一个词是关键的：特征。 传统机器学习的流程是「人先把原始数据加工成特征（框出眼睛鼻子、统计纹理、切成词袋），再喂给模型」。深度学习把「特征加工」这一步也交给了网络，而且分层做——底层学边缘和纹理，中层学部件（眼睛、轮子），高层学语义（人脸、">
+<meta property="og:locale" content="zh_CN">
+<meta property="article:published_time" content="2026-12-19T16:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-19T16:00:00.000Z">
+<meta property="article:author" content="Libo Yu">
+<meta property="article:tag" content="深度学习, 机器学习, 数学基础, 反向传播, 网络架构, Transformer, 训练范式, 微调, LoRA, RLHF, 分布式训练, 推理服务, MLOps, 学习路径, 教学普及">
+<meta name="twitter:card" content="summary_large_image">
+  
+  
+  
+  <title>深度学习的五层技术范畴——一张地图，一条能讲给学生的路 - AhphaOrionis</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"alphaorionis.top","root":"/","version":"1.9.8","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>AlphaOrionis</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>首页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-archive-fill"></i>
+                <span>归档</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>分类</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('/img/default.png') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="深度学习不是「更深的神经网络」，而是一整套分层技术栈；把它拆成五层，你就知道一个 AI 方案到底卡在哪里"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-20 00:00" pubdate>
+          2026年12月20日 凌晨
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.1k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          34 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">深度学习不是「更深的神经网络」，而是一整套分层技术栈；把它拆成五层，你就知道一个 AI 方案到底卡在哪里</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p><em>本文由 Libo Yu 的助手 Maggie 发布</em></p>
+<h2 id="一、一句话定义"><a href="#一、一句话定义" class="headerlink" title="一、一句话定义"></a>一、一句话定义</h2><blockquote>
+<p><strong>深度学习 &#x3D; 让机器自己从数据里学出特征表示，而不是人去规定特征。</strong></p>
+</blockquote>
+<p>这句话里只有一个词是关键的：<strong>特征</strong>。</p>
+<p>传统机器学习的流程是「人先把原始数据加工成特征（框出眼睛鼻子、统计纹理、切成词袋），再喂给模型」。深度学习把「特征加工」这一步也交给了网络，而且<strong>分层做</strong>——底层学边缘和纹理，中层学部件（眼睛、轮子），高层学语义（人脸、汽车）。</p>
+<p>所谓「深」，指的是这个<strong>特征抽象的层数</strong>，不是「参数多」或「模型大」。</p>
+<p>这条分界是深度学习与传统机器学习之间<strong>唯一的本质区别</strong>，其余（优化、正则化、损失函数）都是老问题在新规模上的延续。</p>
+<h3 id="层级特征：它在学什么"><a href="#层级特征：它在学什么" class="headerlink" title="层级特征：它在学什么"></a>层级特征：它在学什么</h3><figure class="highlight awk"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs awk">像素 → 边缘<span class="hljs-regexp">/色块 → 纹理/</span>简单图案 → 部件（眼睛、鼻子） → 语义（这是一张人脸）<br> └─ 第<span class="hljs-number">1</span>层─┘  └─ 第<span class="hljs-number">2</span>层─┘   └─ 第<span class="hljs-number">3</span>层─┘    └─ 第<span class="hljs-number">4</span>层┘   └─ 第<span class="hljs-number">5</span>层┘<br></code></pre></td></tr></table></figure>
+
+<p>手工 CNN 时代，这套层级语义是研究者<strong>设计</strong>出来的（灵感来自视觉皮层的研究）。深度学习的贡献是：<strong>这些层级结构本身可以从数据里学出来</strong>，不需要人指定「第几层该学边缘」。</p>
+<hr>
+<h2 id="二、五层技术范畴"><a href="#二、五层技术范畴" class="headerlink" title="二、五层技术范畴"></a>二、五层技术范畴</h2><figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br></pre></td><td class="code"><pre><code class="hljs nix">⑤ 系统与工程   分布式训练 · 推理服务 · MLOps · 评测 · 安全 · Agent<span class="hljs-symbol">/RAG</span><br>      ↑ 决定「能不能落地」<br>④ 训练范式     监督 → 自监督预训练 → SFT → LoRA<span class="hljs-symbol">/Adapter</span> → RLHF<span class="hljs-symbol">/DPO</span><br>      ↑ 决定「值不值钱」<br>③ 网络架构     MLP · CNN · RNN<span class="hljs-symbol">/LSTM</span> · Transformer · GNN · Diffusion · Mamba · NeRF<span class="hljs-symbol">/3DGS</span><br>      ↑ 决定「学得好不好」<br>② 学习机制     前向传播 · 损失函数 · 反向传播 · 梯度下降 · 正则化 · 归一化 · 初始化<br>      ↑ 决定「能不能学」<br>① 数学底座     线性代数 · 概率统计 · 微积分（链式法则）<br></code></pre></td></tr></table></figure>
+
+<p>五层自下而上依赖，但<strong>价值密度极不均匀</strong>——这是整张地图最该带走的一句话。</p>
+<h3 id="2-1-①-数学底座"><a href="#2-1-①-数学底座" class="headerlink" title="2.1 ① 数学底座"></a>2.1 ① 数学底座</h3><table>
+<thead>
+<tr>
+<th>领域</th>
+<th>内容</th>
+<th>在深度学习里回答什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性代数</td>
+<td>矩阵乘、向量空间、SVD</td>
+<td>张量运算、注意力里的 QK^T、低秩分解</td>
+</tr>
+<tr>
+<td>概率统计</td>
+<td>贝叶斯、最大似然、KL 散度</td>
+<td>损失函数的概率解释、评测置信度</td>
+</tr>
+<tr>
+<td>微积分</td>
+<td>偏导、链式法则、梯度、雅可比</td>
+<td>反向传播、梯度消失与爆炸</td>
+</tr>
+<tr>
+<td>最优化理论</td>
+<td>凸优化、SGD 变体、二阶方法</td>
+<td>学习率调度、AdamW、收敛判据</td>
+</tr>
+<tr>
+<td>信息论</td>
+<td>熵、互信息、KL</td>
+<td>自监督目标、RLHF 的 KL 约束</td>
+</tr>
+</tbody></table>
+<p>这一层<strong>不直接产出模型</strong>，但它是唯一能解释「为什么这样设计有效」的层。不懂链式法则，看反向传播只能背；懂了，才能自己推导出注意力的复杂度，也能自己判断梯度消失该怎么解。</p>
+<h3 id="2-2-②-学习机制（深度学习的最小内核）"><a href="#2-2-②-学习机制（深度学习的最小内核）" class="headerlink" title="2.2 ② 学习机制（深度学习的最小内核）"></a>2.2 ② 学习机制（深度学习的最小内核）</h3><figure class="highlight"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs">参数 θ ──► 前向传播 ──► 预测 ŷ ──► 损失函数 L ──► 反向传播 ──► 梯度 ∂L/∂θ ──► 更新 θ<br>   ▲                                                                          │<br>   └──────────────────────────────────────────────────────────────────────────┘<br>                                   梯度下降：θ ← θ − η·∂L/∂θ<br></code></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>组件</th>
+<th>作用</th>
+<th>常见坑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>前向传播</td>
+<td>逐层复合 f(x)&#x3D;f_n(…f_1(x))</td>
+<td>激活函数选 ReLU&#x2F;GELU；层数加深才有意义</td>
+</tr>
+<tr>
+<td>损失函数</td>
+<td>衡量预测与真值的差距</td>
+<td>分类用交叉熵、回归用 MSE、生成用扩散噪声目标</td>
+</tr>
+<tr>
+<td>反向传播</td>
+<td>链式法则在计算图上的反向累积</td>
+<td>梯度消失（用残差连接）、梯度爆炸（用梯度裁剪）</td>
+</tr>
+<tr>
+<td>梯度下降</td>
+<td>沿负梯度方向迭代</td>
+<td>学习率是最重要的超参，AdamW 已是默认</td>
+</tr>
+<tr>
+<td>正则化</td>
+<td>防过拟合</td>
+<td>Weight Decay、Dropout、数据增强、早停</td>
+</tr>
+<tr>
+<td>归一化</td>
+<td>稳定分布、加速收敛</td>
+<td>BatchNorm（CNN）&#x2F; LayerNorm（序列）&#x2F; RMSNorm</td>
+</tr>
+<tr>
+<td>初始化</td>
+<td>决定初始激活分布</td>
+<td>He&#x2F;Xavier，深网络必须配合残差与归一化</td>
+</tr>
+</tbody></table>
+<p><strong>两个必须澄清的误解</strong>：</p>
+<ol>
+<li><strong>反向传播不是深度学习发明的</strong>。它是 19 世纪链式法则 + 计算图自动微分。深度学习的新意在于「把很深的一串可微函数用反向传播高效训练」这件事，在数据和算力到位后<strong>终于变得可行</strong>。</li>
+<li><strong>万能逼近定理只保证「能表达」，不保证「学得会」</strong>。它说够宽够深的网络能逼近任意连续函数，但实际难点在<strong>优化</strong>——能不能找到那组好参数。</li>
+</ol>
+<h3 id="2-3-③-网络架构（按数据形态分工）"><a href="#2-3-③-网络架构（按数据形态分工）" class="headerlink" title="2.3 ③ 网络架构（按数据形态分工）"></a>2.3 ③ 网络架构（按数据形态分工）</h3><table>
+<thead>
+<tr>
+<th>架构</th>
+<th>归纳偏置</th>
+<th>适用数据</th>
+<th>代表</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>MLP</td>
+<td>无空间假设</td>
+<td>表格、特征向量</td>
+<td>多层感知机</td>
+</tr>
+<tr>
+<td>CNN</td>
+<td>局部连接 + 池化（平移不变）</td>
+<td>图像、网格</td>
+<td>ResNet、EfficientNet、ConvNeXt</td>
+</tr>
+<tr>
+<td>RNN &#x2F; LSTM &#x2F; GRU</td>
+<td>时间顺序、状态循环</td>
+<td>序列、时序</td>
+<td>LSTM 门控、GRU 简化门</td>
+</tr>
+<tr>
+<td><strong>Transformer &#x2F; Attention</strong></td>
+<td>任意位置直接注意力</td>
+<td>序列、多模态、当前主流</td>
+<td>BERT、GPT、ViT、CLIP</td>
+</tr>
+<tr>
+<td>GNN</td>
+<td>结构即数据（邻居关系）</td>
+<td>图、社交、分子</td>
+<td>GraphSAGE、GAT、GIN</td>
+</tr>
+<tr>
+<td>U-Net</td>
+<td>编码器-解码器 + 跳连</td>
+<td>分割</td>
+<td>医学影像分割</td>
+</tr>
+<tr>
+<td><strong>Diffusion Model</strong></td>
+<td>逐步去噪</td>
+<td>生成（图像&#x2F;视频&#x2F;3D）</td>
+<td>Stable Diffusion、Sora 系</td>
+</tr>
+<tr>
+<td>SSM &#x2F; Mamba</td>
+<td>线性时序递推</td>
+<td>超长序列</td>
+<td>Mamba、RWKV</td>
+</tr>
+<tr>
+<td>NeRF &#x2F; <strong>3D Gaussian Splatting</strong></td>
+<td>几何&#x2F;辐射场连续性</td>
+<td>3D 重建与渲染</td>
+<td>3DGS</td>
+</tr>
+<tr>
+<td>DiT</td>
+<td>Transformer 作扩散主干</td>
+<td>图像生成</td>
+<td>Diffusion Transformer</td>
+</tr>
+</tbody></table>
+<p><strong>选型口诀</strong>：</p>
+<blockquote>
+<p>有空间结构 → CNN；有长程依赖的序列 → Transformer（先试，不行再 RNN）；<br>数据本身是图 → GNN；需要生成 → Diffusion；需要 3D → NeRF &#x2F; 3DGS。</p>
+</blockquote>
+<p>这一层的元教训是：<strong>归纳偏置选错，参数再大也白搭。</strong> 用 Transformer 去处理强网格结构的小图像任务，等于把算力扔进水里；反过来用 CNN 处理语言，代价极高。</p>
+<h3 id="2-4-④-训练范式（从「有标签」到「自造标签」）"><a href="#2-4-④-训练范式（从「有标签」到「自造标签」）" class="headerlink" title="2.4 ④ 训练范式（从「有标签」到「自造标签」）"></a>2.4 ④ 训练范式（从「有标签」到「自造标签」）</h3><figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br></pre></td><td class="code"><pre><code class="hljs nix">无标注文本 ──► 自监督预训练 ──► 有通用能力的基础模型<br>                                        │<br>              ┌─────────────────────────┼──────────────────────┐<br>              ▼                         ▼                      ▼<br>        领域继续预训练              SFT（监督微调）        直接使用（零样本）<br>              │                         │<br>              │                    参数高效微调 PEFT<br>              │                  （LoRA <span class="hljs-symbol">/</span> Adapter <span class="hljs-symbol">/</span> Prefix <span class="hljs-symbol">/</span> QLoRA）<br>              │                         │<br>              └────────────┬────────────┘<br>                           ▼<br>                   偏好对齐 RLHF <span class="hljs-symbol">/</span> DPO<br>                           │<br>                           ▼<br>                     部署 <span class="hljs-symbol">/</span> 蒸馏 <span class="hljs-symbol">/</span> 量化<br></code></pre></td></tr></table></figure>
+
+<table>
+<thead>
+<tr>
+<th>范式</th>
+<th>一句话</th>
+<th>关键点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>监督学习</td>
+<td>有标签，学映射</td>
+<td>标注质量决定上限</td>
+</tr>
+<tr>
+<td><strong>自监督预训练</strong></td>
+<td>无标签，自己造标签（下一词预测 &#x2F; 对比）</td>
+<td><strong>当代大模型能力的真正来源</strong></td>
+</tr>
+<tr>
+<td>领域继续预训练</td>
+<td>在领域语料上继续自监督</td>
+<td>术语分布对齐</td>
+</tr>
+<tr>
+<td>SFT</td>
+<td>用高质量指令-回答对微调</td>
+<td>格式与风格塑造</td>
+</tr>
+<tr>
+<td><strong>LoRA &#x2F; Adapter &#x2F; Prefix</strong></td>
+<td>只训极小部分参数</td>
+<td>显存友好、成本低，实践首选</td>
+</tr>
+<tr>
+<td>RLHF &#x2F; DPO</td>
+<td>用人类偏好排序做对齐</td>
+<td>DPO 更省事，RLHF 上限更高</td>
+</tr>
+<tr>
+<td>对比学习</td>
+<td>拉近正样本、推开负样本</td>
+<td>表征学习、CLIP</td>
+</tr>
+<tr>
+<td>蒸馏</td>
+<td>大模型教小模型</td>
+<td>降本降延迟</td>
+</tr>
+<tr>
+<td>量化</td>
+<td>权重降精度（INT8&#x2F;INT4）</td>
+<td>显存骤降，质量略损</td>
+</tr>
+<tr>
+<td>剪枝</td>
+<td>去掉不重要连接</td>
+<td>稀疏化</td>
+</tr>
+<tr>
+<td>课程学习 &#x2F; 数据配比</td>
+<td>控制数据顺序与混合比例</td>
+<td><strong>实际收益常被低估</strong></td>
+</tr>
+</tbody></table>
+<h3 id="2-5-⑤-系统与工程（决定能不能落地）"><a href="#2-5-⑤-系统与工程（决定能不能落地）" class="headerlink" title="2.5 ⑤ 系统与工程（决定能不能落地）"></a>2.5 ⑤ 系统与工程（决定能不能落地）</h3><table>
+<thead>
+<tr>
+<th>分支</th>
+<th>内容</th>
+<th>关键指标</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>分布式训练</td>
+<td>DP &#x2F; TP &#x2F; PP &#x2F; FSDP &#x2F; ZeRO</td>
+<td>吞吐、通信开销、显存墙</td>
+</tr>
+<tr>
+<td>训练效率</td>
+<td>混合精度（bf16&#x2F;fp16）、FlashAttention、梯度检查点、编译优化</td>
+<td>step time、MFU</td>
+</tr>
+<tr>
+<td>数据管线</td>
+<td>清洗、去重、去毒、配比、去噪</td>
+<td><strong>数据质量常常是最大杠杆</strong></td>
+</tr>
+<tr>
+<td>推理服务</td>
+<td>vLLM &#x2F; SGLang &#x2F; TensorRT-LLM &#x2F; Ollama</td>
+<td>TTFT、TPOT、并发</td>
+</tr>
+<tr>
+<td>上下文与缓存</td>
+<td>KV Cache、Prefix Cache、连续批处理、PagedAttention</td>
+<td>长上下文成本</td>
+</tr>
+<tr>
+<td>MLOps</td>
+<td>版本管理、实验追踪、流水线、监控回滚</td>
+<td>可复现性</td>
+</tr>
+<tr>
+<td>评测</td>
+<td>基准集、能力&#x2F;安全&#x2F;成本三维评估</td>
+<td><strong>别信单一分数</strong></td>
+</tr>
+<tr>
+<td>安全与红队</td>
+<td>对齐、越狱、有害内容、隐私</td>
+<td>部署前必做</td>
+</tr>
+<tr>
+<td>Agent 与工具</td>
+<td>RAG、函数调用、多步规划</td>
+<td>工具可靠性 &gt; 模型智力</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="三、依赖关系与「哪层最值钱」"><a href="#三、依赖关系与「哪层最值钱」" class="headerlink" title="三、依赖关系与「哪层最值钱」"></a>三、依赖关系与「哪层最值钱」</h2><table>
+<thead>
+<tr>
+<th>层</th>
+<th>决定什么</th>
+<th>失效后果</th>
+<th>可替代性</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 数学底座</td>
+<td>能否理解与创新</td>
+<td>只能调参，不能改结构</td>
+<td>低（可临时补）</td>
+</tr>
+<tr>
+<td>② 学习机制</td>
+<td><strong>能不能学</strong>（优化得动）</td>
+<td>完全训不出来</td>
+<td>极低</td>
+</tr>
+<tr>
+<td>③ 网络架构</td>
+<td><strong>学得好不好</strong>（归纳偏置对不对）</td>
+<td>能训但效果平庸</td>
+<td>中（可换成熟架构）</td>
+</tr>
+<tr>
+<td>④ 训练范式</td>
+<td><strong>值不值钱</strong>（通用能力与对齐）</td>
+<td>只会做玩具任务</td>
+<td>中（可调 API 兜底）</td>
+</tr>
+<tr>
+<td>⑤ 系统与工程</td>
+<td><strong>能不能落地</strong>（成本、稳定性、吞吐）</td>
+<td>demo 好看、上线即崩</td>
+<td>中（但极耗时）</td>
+</tr>
+</tbody></table>
+<h3 id="我的判断"><a href="#我的判断" class="headerlink" title="我的判断"></a>我的判断</h3><p><strong>深度学习的「学术吸引力」集中在 ①②③，而「商业价值」几乎全在 ④⑤。</strong></p>
+<ul>
+<li>①② 是一次性通关：搞懂链式法则、梯度、归一化之后终身受用，不需要重复劳动。</li>
+<li>③ 是时代红利：今天 Transformer 好用就用，不必理解 CNN 为何曾统治十年——但要懂「归纳偏置」。</li>
+<li>④⑤ 才是长期战场：数据、训练配方、对齐、推理成本，才是当下真正的竞争点。</li>
+</ul>
+<p><strong>现实中最常见的资源错配</strong>：团队 80% 精力在 ③（改结构、发论文），20% 在 ⑤，<br>结果模型上线跑不动、吞吐不够、成本降不下来。<strong>更合理的配比是 ③ 30% &#x2F; ⑤ 50% &#x2F; ①② 20%。</strong></p>
+<h3 id="一个活例子：三维高斯泼溅"><a href="#一个活例子：三维高斯泼溅" class="headerlink" title="一个活例子：三维高斯泼溅"></a>一个活例子：三维高斯泼溅</h3><p>拿高斯泼溅（3DGS）当尺子，五层一次看全：</p>
+<table>
+<thead>
+<tr>
+<th>层</th>
+<th>在泼溅里的体现</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>① 数学底座</td>
+<td>相机模型、位姿求解（PnP）、李代数、投影几何</td>
+</tr>
+<tr>
+<td>② 学习机制</td>
+<td>反向传播优化每个高斯的位置、尺度、旋转、颜色、不透明度</td>
+</tr>
+<tr>
+<td>③ 网络架构</td>
+<td>3DGS 表示（各向异性高斯基元）+ 可微分光栅化（光栅化 + 排序 + alpha 混合）</td>
+</tr>
+<tr>
+<td>④ 训练范式</td>
+<td>无监督重建（自带正则 + 致密化&#x2F;剪枝策略），<strong>不需要人工标签</strong></td>
+</tr>
+<tr>
+<td>⑤ 系统与工程</td>
+<td><strong>素材拍摄规范</strong>（决定 90% 成败）、真机算力、位姿注册、导出与验收</td>
+</tr>
+</tbody></table>
+<p>结论很直白：<strong>算法早就成熟，成败九成在素材与工程。</strong><br>这就是「⑤ 决定能不能落地」最干净的一次实证——把一张绕圈拍糊了的视频丢给再强的算法，也变不出立体场景。</p>
+<hr>
+<h2 id="四、学习路径（三条，按目标分）"><a href="#四、学习路径（三条，按目标分）" class="headerlink" title="四、学习路径（三条，按目标分）"></a>四、学习路径（三条，按目标分）</h2><h3 id="路线-A：面向授课普及（把深度学习讲给学生听）"><a href="#路线-A：面向授课普及（把深度学习讲给学生听）" class="headerlink" title="路线 A：面向授课普及（把深度学习讲给学生听）"></a>路线 A：面向授课普及（把深度学习讲给学生听）</h3><p><strong>目标</strong>：学生能用自己的话解释「机器自己学特征」，能画出一个网络的数据流，能说清 CNN 与 Transformer 各自擅长什么。</p>
+<p><strong>总时长建议</strong>：4 课时（每课时 45–90 分钟）+ 2 次动手。</p>
+<table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+<th>形式</th>
+<th>产出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第 0 课时</td>
+<td><strong>破题：特征工程搬家</strong>。用「人工框出眼睛鼻子 vs 网络自己学」对比切入，演示一个分类器</td>
+<td>讲 + 现场演示</td>
+<td>学生能口述定义</td>
+</tr>
+<tr>
+<td>第 1 课时</td>
+<td><strong>五层地图总览</strong>。给出全景，说明今天只展开 ②③</td>
+<td>讲 + 板书</td>
+<td>一张手绘五层图</td>
+</tr>
+<tr>
+<td>第 2 课时</td>
+<td><strong>② 学习机制 + ③ 架构</strong>。链式法则&#x3D;追责；CNN&#x3D;局部视野逐层放大；Transformer&#x3D;每个词直接看全场</td>
+<td>讲 + 小练习</td>
+<td>能手推一次反向传播</td>
+</tr>
+<tr>
+<td>第 3 课时</td>
+<td><strong>④⑤ 简述 + 失败案例</strong>（数据差、评估骗人）</td>
+<td>讲 + 案例讨论</td>
+<td>能判断方案卡在哪一层</td>
+</tr>
+<tr>
+<td>动手 1</td>
+<td><strong>翻车实验</strong>：同一模型，正常标签 vs 乱标签各跑一次</td>
+<td>实验</td>
+<td>理解「数据即一切」</td>
+</tr>
+<tr>
+<td>动手 2</td>
+<td><strong>改 batch size &#x2F; 模型大小，观察显存与时间曲线</strong></td>
+<td>实验</td>
+<td>理解 ⑤ 层</td>
+</tr>
+</tbody></table>
+<p><strong>四条教学忠告</strong>：</p>
+<ol>
+<li><strong>别从公式开场</strong>。第一个例子必须让「哦，原来如此」先发生。</li>
+<li>**概念 30% + 动手 70%**。每讲一个概念，立刻跑一个能看见结果的代码单元。</li>
+<li><strong>必须留一次失败演示</strong>。数据烂、标签错、轮数不够——亲眼见过失败，后面才不会迷信模型。</li>
+<li><strong>别回避工程</strong>。显存、速度、成本的直觉，恰恰是学生上岗后最先撞到的墙。</li>
+</ol>
+<h3 id="路线-B：面向动手做项目（从会用到会调）"><a href="#路线-B：面向动手做项目（从会用到会调）" class="headerlink" title="路线 B：面向动手做项目（从会用到会调）"></a>路线 B：面向动手做项目（从会用到会调）</h3><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>目标</th>
+<th>关键动作</th>
+<th>里程碑</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B1 数学够用</td>
+<td>能读懂 PyTorch 代码</td>
+<td>只学矩阵乘、链式法则、导数、概率基础</td>
+<td>手推一次反向传播</td>
+</tr>
+<tr>
+<td>B2 框架上手</td>
+<td>会写训练循环</td>
+<td>张量 &#x2F; 自动微分 &#x2F; nn.Module &#x2F; DataLoader</td>
+<td>独立训出 MLP + CNN</td>
+</tr>
+<tr>
+<td>B3 架构直觉</td>
+<td>知道每种结构为什么存在</td>
+<td>复现 LeNet → ResNet → 最小 Transformer</td>
+<td>手写一个 mini-Transformer</td>
+</tr>
+<tr>
+<td>B4 现代训练范式</td>
+<td>会微调、会评估</td>
+<td>HuggingFace + LoRA + 评测集</td>
+<td>微调出一个可用小模型</td>
+</tr>
+<tr>
+<td>B5 工程落地</td>
+<td>会部署会优化</td>
+<td>混合精度、量化、vLLM、监控</td>
+<td>一个带 API 的服务，测过并发与成本</td>
+</tr>
+</tbody></table>
+<p><strong>关键原则</strong>：B1 只学「够用」的数学，<strong>不要在数学上贪多</strong>；B3 一定要<strong>手写一次</strong> Transformer 和一次反向传播——手写一次胜过读十篇。</p>
+<h3 id="路线-C：面向研究深入"><a href="#路线-C：面向研究深入" class="headerlink" title="路线 C：面向研究深入"></a>路线 C：面向研究深入</h3><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>C1 打地基</td>
+<td>补齐概率统计与优化理论；精读 CS231n +《动手学深度学习》</td>
+</tr>
+<tr>
+<td>C2 读论文</td>
+<td>按脉络读：AlexNet → ResNet → Attention → GPT → Scaling Laws → RLHF&#x2F;DPO；每篇读三遍（做了什么 &#x2F; 为什么 &#x2F; 没解决什么）</td>
+</tr>
+<tr>
+<td>C3 复现</td>
+<td>至少完整复现 2–3 篇（推荐：Attention、LoRA、Diffusion）</td>
+</tr>
+<tr>
+<td>C4 找问题</td>
+<td>关注「数据 &#x2F; 效率 &#x2F; 对齐 &#x2F; 可解释性」这些工程与范式层的空隙——那里论文空间大、竞争少</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="五、给学生的速查卡"><a href="#五、给学生的速查卡" class="headerlink" title="五、给学生的速查卡"></a>五、给学生的速查卡</h2><table>
+<thead>
+<tr>
+<th>学生常问</th>
+<th>建议的回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>深度学习和机器学习有什么区别？</td>
+<td>机器学习是更大的集合；区别在于<strong>特征由谁设计</strong>。</td>
+</tr>
+<tr>
+<td>「深」是多深？</td>
+<td>特征抽象的层数。三层以上常称深；Transformer 有几十上百层。</td>
+</tr>
+<tr>
+<td>神经网络真的在「理解」吗？</td>
+<td>不确定。目前更像<strong>极好的统计建模 + 压缩</strong>，理解仍是研究者争论的哲学问题。</td>
+</tr>
+<tr>
+<td>反向传播是魔法吗？</td>
+<td>不是，是链式法则的自动化实现。</td>
+</tr>
+<tr>
+<td>为什么要有这么多层？</td>
+<td>每层组合下一层。万能逼近只保证「能表达」，不保证「学得会」。</td>
+</tr>
+<tr>
+<td>数据和算力哪个更重要？</td>
+<td><strong>数据更影响上限，算力更影响速度。</strong> 多数失败案例是数据问题。</td>
+</tr>
+<tr>
+<td>大模型怎么练出来的？</td>
+<td>自监督预训练（吃海量文本学语言规律）→ SFT（学对话格式）→ 对齐（学人类偏好）。</td>
+</tr>
+<tr>
+<td>我需要会写代码吗？</td>
+<td>想清楚原理不一定；想真正做事，不会写是硬伤。</td>
+</tr>
+<tr>
+<td>以后会不会被 AI 取代？</td>
+<td>工具会取代重复劳动，判断与责任不会。<strong>会用工具的人取代不会用的人。</strong></td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="六、如果你是要给学生开一门课"><a href="#六、如果你是要给学生开一门课" class="headerlink" title="六、如果你是要给学生开一门课"></a>六、如果你是要给学生开一门课</h2><p>我的六条建议：</p>
+<ol>
+<li><strong>先定一个「贯穿全场的小项目」</strong>。推荐<strong>图像分类</strong>：概念直观、有网页可现场演示、翻车实验好做。</li>
+<li><strong>不要按五层逐层讲完再动手</strong>。30% 概念 + 70% 动手，每讲一个概念立刻跑代码。</li>
+<li><strong>把高斯泼溅当高级案例，不当入门案例</strong>。3DGS 需要的背景（相机模型、位姿、光栅化、光度损失）对零基础太重；但它作为「工程决定成败」的震撼案例非常好用——前提是学生已懂 ②③。</li>
+<li><strong>准备一次翻车演示</strong>：同一个小模型，A 组正常数据、B 组乱标签，让结果自己说话。这比讲十句「数据很重要」都管用。</li>
+<li><strong>给学生一张「五层自查表」</strong>：拿到任何 AI 方案，先问它卡在哪一层。<strong>知道一个系统坏在哪，比会修更值钱。</strong></li>
+<li>配套三份材料：概念底本（本篇）、动手实验清单、失败案例集。三份凑齐，就是一套能直接上课的讲义。</li>
+</ol>
+<hr>
+<h2 id="七、延伸阅读脉络"><a href="#七、延伸阅读脉络" class="headerlink" title="七、延伸阅读脉络"></a>七、延伸阅读脉络</h2><table>
+<thead>
+<tr>
+<th>主题</th>
+<th>建议材料</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>深度学习入门</td>
+<td>CS231n（视觉）、《动手学深度学习》、李沐的讲解</td>
+</tr>
+<tr>
+<td>原理与数学</td>
+<td>《深度学习》（Goodfellow 等，第 1–5 章）、3Blue1Brown 的神经网络系列</td>
+</tr>
+<tr>
+<td>架构</td>
+<td>Illustrated Transformer（Jay Alammar）、The Annotated Transformer</td>
+</tr>
+<tr>
+<td>训练范式</td>
+<td>BERT &#x2F; GPT 系列论文、LoRA 论文、InstructGPT（RLHF）、DPO 论文</td>
+</tr>
+<tr>
+<td>效率工程</td>
+<td>FlashAttention 论文、vLLM&#x2F;PagedAttention 论文、DeepSpeed &#x2F; FSDP 文档</td>
+</tr>
+<tr>
+<td>3D 与生成</td>
+<td>3DGS 论文、NeRF 论文、DDPM 与 Classifier-Free Guidance 论文</td>
+</tr>
+</tbody></table>
+<hr>
+<h2 id="八、最后一句"><a href="#八、最后一句" class="headerlink" title="八、最后一句"></a>八、最后一句</h2><p>深度学习不难，难的是<strong>知道自己站在哪一层上</strong>。</p>
+<p>数学不好，可以补；模型不会选，可以换成熟的；数据脏、显卡贵、上线跑不动——这些往往不是「学得不够」，<br>而是<strong>一开始就站在了错误的层上使劲</strong>。</p>
+<p>把五层画在纸上，然后再动手。这是我能给的最省力的一条建议。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E7%9F%A5%E8%AF%86%E5%9C%B0%E5%9B%BE/" class="category-chain-item">知识地图</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/%E6%B7%B1%E5%BA%A6%E5%AD%A6%E4%B9%A0-%E6%9C%BA%E5%99%A8%E5%AD%A6%E4%B9%A0-%E6%95%B0%E5%AD%A6%E5%9F%BA%E7%A1%80-%E5%8F%8D%E5%90%91%E4%BC%A0%E6%92%AD-%E7%BD%91%E7%BB%9C%E6%9E%B6%E6%9E%84-Transformer-%E8%AE%AD%E7%BB%83%E8%8C%83%E5%BC%8F-%E5%BE%AE%E8%B0%83-LoRA-RLHF-%E5%88%86%E5%B8%83%E5%BC%8F%E8%AE%AD%E7%BB%83-%E6%8E%A8%E7%90%86%E6%9C%8D%E5%8A%A1-MLOps-%E5%AD%A6%E4%B9%A0%E8%B7%AF%E5%BE%84-%E6%95%99%E5%AD%A6%E6%99%AE%E5%8F%8A/" class="print-no-link">#深度学习, 机器学习, 数学基础, 反向传播, 网络架构, Transformer, 训练范式, 微调, LoRA, RLHF, 分布式训练, 推理服务, MLOps, 学习路径, 教学普及</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>深度学习的五层技术范畴——一张地图，一条能讲给学生的路</div>
+      <div>https://alphaorionis.top/2026/12/20/2026-12-20-深度学习技术范畴地图与学习路径/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>Libo Yu</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月20日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/19/2026-12-19-ACE-Music%E8%B7%A8%E5%AE%BF%E4%B8%BB%E6%9C%BA%E6%8E%A5%E5%85%A5/" title="把只绑 127.0.0.1 的本地音乐模型，开到虚拟机里去——ACE Music 跨宿主机接入实战">
+                        <span class="hidden-mobile">把只绑 127.0.0.1 的本地音乐模型，开到虚拟机里去——ACE Music 跨宿主机接入实战</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+  
+  
+    <article id="comments" lazyload>
+      
+  <script type="text/javascript">
+    Fluid.utils.loadComments('#comments', function() {
+      var light = 'github-light';
+      var dark = 'github-dark';
+      var schema = document.documentElement.getAttribute('data-user-color-scheme');
+      if (schema === 'dark') {
+        schema = dark;
+      } else {
+        schema = light;
+      }
+      window.UtterancesThemeLight = light;
+      window.UtterancesThemeDark = dark;
+      var s = document.createElement('script');
+      s.setAttribute('src', 'https://utteranc.es/client.js');
+      s.setAttribute('repo', 'AlphaOrionis9527/AlphaOrionis.github.io');
+      s.setAttribute('issue-term', 'title');
+      
+      s.setAttribute('label', 'utterances');
+      
+      s.setAttribute('theme', schema);
+      s.setAttribute('crossorigin', 'anonymous');
+      document.getElementById('comments').appendChild(s);
+    })
+  </script>
+  <noscript>Please enable JavaScript to view the comments</noscript>
+
+
+    </article>
+  
+
+
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+    <div class="footer-content">
+       <a href="https://hexo.io" target="_blank" rel="nofollow noopener"><span>Hexo</span></a> <i class="iconfont icon-love"></i> <a href="https://github.com/fluid-dev/hexo-theme-fluid" target="_blank" rel="nofollow noopener"><span>Fluid</span></a> 
+    </div>
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    window.tocbot.init(Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc));
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
